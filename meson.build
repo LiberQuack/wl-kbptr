@@ -34,6 +34,7 @@ wayland_client = dependency('wayland-client')
 wayland_protos = dependency('wayland-protocols')
 xkbcommon = dependency('xkbcommon')
 cairo = dependency('cairo')
+glib = dependency('glib-2.0')
 math = cc.find_library('m')
 
 subdir('protocol')
@@ -67,7 +68,7 @@ if use_opencv
     'src/screencopy.c',
     'src/target_detection.cpp',
   ]
-  dependencies += [opencv, pixman]
+  dependencies += [opencv, pixman, glib]
 endif
 
 executable(
